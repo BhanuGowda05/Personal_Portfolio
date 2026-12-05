@@ -1,0 +1,1341 @@
+/* ==========================================================================
+   BHANUSHREE G — CERTIFICATIONS PAGE STYLESHEET
+   Editorial Aesthetics · 3D Floating Deck · FLIP Curved Logo Flight · Lightbox
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CSS VARIABLES & THEMES
+   -------------------------------------------------------------------------- */
+:root {
+  --bg:            #eae6df;
+  --bg2:           #e2ded5;
+  --bg3:           #d8d4ca;
+  --card:          #ffffff;
+  --card-glass:    rgba(255, 255, 255, 0.85);
+  --text:          #111111;
+  --text2:         #474541;
+  --text3:         #7a7770;
+  --border:        rgba(17, 17, 17, 0.08);
+  --border2:       rgba(17, 17, 17, 0.16);
+  --accent:        #111111;
+  --accent-gold:   #d97706;
+  --accent-blue:   #007cc3;
+  --accent-red:    #cc0000;
+  --accent-oracle: #c74634;
+
+  /* Typography */
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans:  'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono:  'JetBrains Mono', monospace;
+
+  /* Spring Transitions */
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease:   cubic-bezier(0.16, 1, 0.3, 1);
+  --fast:   0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  --med:    0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  --slow:   0.7s cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Radius */
+  --r-xs:   4px;
+  --r-sm:   8px;
+  --r-md:   14px;
+  --r-lg:   20px;
+  --r-pill: 9999px;
+
+  /* Shadows */
+  --sh-sm:    0 2px 8px rgba(0, 0, 0, 0.04);
+  --sh-md:    0 8px 24px rgba(0, 0, 0, 0.07);
+  --sh-lg:    0 20px 50px rgba(0, 0, 0, 0.11);
+  --sh-deck:  0 30px 70px rgba(0, 0, 0, 0.16), 0 10px 20px rgba(0, 0, 0, 0.08);
+  --sh-hover: 0 24px 60px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+[data-theme="dark"] {
+  --bg:            #0c0d10;
+  --bg2:           #121419;
+  --bg3:           #191b22;
+  --card:          #181a21;
+  --card-glass:    rgba(24, 26, 33, 0.88);
+  --text:          #f3f3f1;
+  --text2:         #9da3b2;
+  --text3:         #616a7d;
+  --border:        rgba(255, 255, 255, 0.08);
+  --border2:       rgba(255, 255, 255, 0.16);
+  --accent:        #f3f3f1;
+  --sh-deck:       0 30px 80px rgba(0, 0, 0, 0.6), 0 10px 25px rgba(0, 0, 0, 0.4);
+  --sh-hover:      0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE
+   -------------------------------------------------------------------------- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  min-height: 100vh;
+  transition: background var(--med), color var(--med);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   3. NAVIGATION BAR
+   -------------------------------------------------------------------------- */
+.cert-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background var(--med);
+}
+
+.cert-nav-inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 1rem 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.nav-left-group {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-back-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text);
+  transition: all var(--fast);
+}
+
+.nav-back-circle:hover {
+  background: var(--text);
+  color: var(--bg);
+  transform: translateX(-2px);
+}
+
+.nav-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.5px;
+}
+
+.brand-dot {
+  color: #2563eb;
+}
+
+.brand-badge {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text3);
+  padding: 2px 8px;
+  background: var(--bg2);
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+}
+
+.cert-nav-center {
+  display: flex;
+  align-items: center;
+}
+
+.nav-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.4rem 1rem;
+  border-radius: var(--r-pill);
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text2);
+  transition: all var(--fast);
+}
+
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  animation: navPulse 2s infinite;
+}
+
+@keyframes navPulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.nav-right-group {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.nav-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.95rem;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--fast);
+}
+
+.nav-btn:hover {
+  border-color: var(--text);
+  transform: translateY(-1px);
+}
+
+.nav-btn.theme-btn {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  justify-content: center;
+  font-size: 0.95rem;
+}
+
+.nav-btn.restack-btn {
+  display: none; /* revealed when grid is spread */
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .nav-btn.restack-btn {
+  background: #f3f3f1;
+  color: #0c0d10;
+}
+
+.nav-btn.cta-btn {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+[data-theme="dark"] .nav-btn.cta-btn {
+  background: #f3f3f1;
+  color: #0c0d10;
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO & HEADER SECTION
+   -------------------------------------------------------------------------- */
+.cert-stage {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 3rem 2rem 6rem;
+  min-height: calc(100vh - 80px);
+}
+
+.cert-hero-header {
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto 3rem;
+}
+
+.cert-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--accent-gold);
+  margin-bottom: 0.85rem;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 24px;
+  height: 2px;
+  background: var(--accent-gold);
+}
+
+.cert-main-title {
+  font-family: var(--serif);
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  font-weight: 800;
+  letter-spacing: -1.2px;
+  line-height: 1.12;
+  color: var(--text);
+  margin-bottom: 1rem;
+}
+
+.cert-subtitle {
+  font-size: 1.05rem;
+  color: var(--text2);
+  line-height: 1.65;
+  margin: 0 auto;
+}
+
+/* Filter Pills Toolbar */
+.cert-filters-wrap {
+  display: none; /* Shown after deck unfolds */
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: 2.25rem;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+
+.cert-filters-wrap.visible {
+  display: flex;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.cert-filters-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem;
+  background: var(--bg2);
+  padding: 5px;
+  border-radius: var(--r-pill);
+  border: 1px solid var(--border);
+}
+
+.filter-pill {
+  padding: 0.45rem 1.1rem;
+  border-radius: var(--r-pill);
+  border: none;
+  background: transparent;
+  color: var(--text2);
+  font-size: 0.82rem;
+  font-weight: 600;
+  transition: all var(--fast);
+}
+
+.filter-pill:hover {
+  color: var(--text);
+  background: rgba(17, 17, 17, 0.05);
+}
+
+[data-theme="dark"] .filter-pill:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.filter-pill.active {
+  background: var(--accent);
+  color: var(--bg);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+}
+
+[data-theme="dark"] .filter-pill.active {
+  background: #f3f3f1;
+  color: #0c0d10;
+}
+
+.cert-search-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-pill);
+  padding: 0.45rem 1.25rem;
+  box-shadow: var(--sh-sm);
+  width: 100%;
+  max-width: 380px;
+}
+
+.cert-search-box input {
+  border: none;
+  background: transparent;
+  outline: none;
+  color: var(--text);
+  font-size: 0.86rem;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   5. THE 3D DECK CONTAINER (Initial Stacked State)
+   -------------------------------------------------------------------------- */
+.cert-viewport {
+  position: relative;
+  min-height: 600px;
+  margin-top: 1rem;
+}
+
+.deck-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem 0 4rem;
+  position: relative;
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.deck-stage.hidden-stage {
+  opacity: 0;
+  pointer-events: none;
+  display: none;
+}
+
+.deck-perspective-wrapper {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.deck-stack {
+  position: relative;
+  width: 380px;
+  max-width: 90vw;
+  height: 520px;
+  cursor: pointer;
+  animation: deckBreathe 4.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+  transition: transform 0.3s var(--ease);
+}
+
+.deck-stack:hover {
+  animation-play-state: paused;
+  transform: translateY(-6px) scale(1.02);
+}
+
+@keyframes deckBreathe {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+
+.deck-ambient-shadow {
+  position: absolute;
+  bottom: -25px;
+  left: 10%;
+  width: 80%;
+  height: 35px;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.22) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+
+[data-theme="dark"] .deck-ambient-shadow {
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0) 70%);
+}
+
+/* Simulated Behind Cards in Stack */
+.stack-behind-card {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-md);
+  pointer-events: none;
+  transition: transform 0.5s var(--spring);
+}
+
+.stack-behind-card:nth-child(1) { transform: translate(5px, 7px) rotate(2.2deg) scale(0.985); }
+.stack-behind-card:nth-child(2) { transform: translate(-6px, 13px) rotate(-2.8deg) scale(0.97); }
+.stack-behind-card:nth-child(3) { transform: translate(7px, 19px) rotate(3.4deg) scale(0.955); }
+.stack-behind-card:nth-child(4) { transform: translate(-7px, 25px) rotate(-3.9deg) scale(0.94); }
+.stack-behind-card:nth-child(5) { transform: translate(8px, 31px) rotate(4.2deg) scale(0.925); }
+
+/* Front Cover Card */
+.front-card-cover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--card);
+  border: 1.5px solid var(--border2);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-deck);
+  z-index: 10;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.35s var(--ease);
+}
+
+.cover-card-inner {
+  padding: 2.2rem 1.85rem;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  justify-content: space-between;
+  background: radial-gradient(circle at 50% 20%, rgba(217, 119, 6, 0.04) 0%, transparent 70%);
+}
+
+.cover-top-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.cover-tag {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: var(--accent-gold);
+}
+
+.cover-count-badge {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--text3);
+  padding: 2px 8px;
+  background: var(--bg2);
+  border-radius: var(--r-pill);
+}
+
+.cover-title-block {
+  text-align: center;
+  margin-top: 0.5rem;
+}
+
+.cover-title {
+  font-family: var(--serif);
+  font-size: 1.95rem;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  color: var(--text);
+  line-height: 1.2;
+}
+
+.cover-sub {
+  font-size: 0.82rem;
+  color: var(--text3);
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+/* ==========================================================================
+   THE BADGE CLUSTER / ROSETTE (Source of flying logos!)
+   ========================================================================== */
+.badge-cluster-rosette {
+  position: relative;
+  width: 220px;
+  height: 220px;
+  margin: 1.2rem auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cluster-orbit-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 1.5px dashed var(--border2);
+  pointer-events: none;
+}
+
+.cluster-orbit-ring.ring-outer {
+  width: 200px;
+  height: 200px;
+  animation: orbitSpin 40s linear infinite;
+}
+
+.cluster-orbit-ring.ring-inner {
+  width: 140px;
+  height: 140px;
+  animation: orbitSpin 25s linear infinite reverse;
+}
+
+@keyframes orbitSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.cluster-center-seal {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 2px solid var(--border2);
+  box-shadow: var(--sh-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  z-index: 5;
+}
+
+/* The Individual Logo Badges in the Cluster */
+.cluster-logo-badge {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--border2);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.25s var(--spring);
+  z-index: 6;
+}
+
+[data-theme="dark"] .cluster-logo-badge {
+  background: #1e212b;
+}
+
+.cluster-logo-badge:hover {
+  transform: scale(1.15);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.cluster-img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+/* Cluster Coordinate Positioning */
+.cluster-logo-badge.oracle-cluster {
+  top: 10px;
+  left: 86px;
+}
+
+.cluster-logo-badge.redhat-cluster {
+  top: 70px;
+  left: 12px;
+}
+
+.cluster-logo-badge.infosys-cluster.info-1 {
+  top: 70px;
+  right: 12px;
+}
+
+.cluster-logo-badge.infosys-cluster.info-2 {
+  bottom: 16px;
+  left: 42px;
+}
+
+.cluster-logo-badge.infosys-cluster.info-3 {
+  bottom: 16px;
+  right: 42px;
+}
+
+/* Bottom Hint Pill */
+.cover-bottom-action {
+  display: flex;
+  justify-content: center;
+}
+
+.tap-hint-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1.25rem;
+  background: var(--accent);
+  color: var(--bg);
+  border-radius: var(--r-pill);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--sh-md);
+  transition: all var(--fast);
+}
+
+[data-theme="dark"] .tap-hint-pill {
+  background: #f3f3f1;
+  color: #0c0d10;
+}
+
+.tap-hint-pill:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--sh-lg);
+}
+
+.tap-hand-icon {
+  animation: tapBounce 1.5s ease-in-out infinite;
+}
+
+@keyframes tapBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+
+/* --------------------------------------------------------------------------
+   6. RESPONSIVE GRID STAGE (Spread State)
+   -------------------------------------------------------------------------- */
+.cert-grid-stage {
+  display: none; /* revealed when dealt */
+  opacity: 0;
+  transition: opacity 0.5s var(--ease);
+}
+
+.cert-grid-stage.active {
+  display: block;
+  opacity: 1;
+}
+
+.cert-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2.25rem;
+  align-items: stretch;
+}
+
+@media (min-width: 1400px) {
+  .cert-cards-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 1100px) {
+  .cert-cards-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .cert-cards-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. INDIVIDUAL CERTIFICATE CARD
+   -------------------------------------------------------------------------- */
+.cert-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease), border-color 0.3s var(--ease);
+  cursor: pointer;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+.cert-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--sh-hover);
+  border-color: var(--border2);
+}
+
+/* Image Showcase Block */
+.cert-card-img-wrap {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  background: var(--bg2);
+  overflow: hidden;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cert-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  transition: transform 0.4s var(--ease);
+}
+
+.cert-card:hover .cert-card-img {
+  transform: scale(1.04);
+}
+
+.cert-zoom-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(17, 17, 17, 0.4);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity var(--fast);
+}
+
+.cert-card:hover .cert-zoom-overlay {
+  opacity: 1;
+}
+
+.zoom-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 1rem;
+  background: #ffffff;
+  color: #111111;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  box-shadow: var(--sh-md);
+}
+
+/* The Landing Slot for Flying Logo */
+.cert-card-logo-slot {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--border2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 5;
+  transition: transform var(--spring);
+}
+
+[data-theme="dark"] .cert-card-logo-slot {
+  background: #1e212b;
+}
+
+.cert-card-logo-slot img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+/* Card Body Content */
+.cert-card-body {
+  padding: 1.6rem 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.cert-card-meta-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.65rem;
+}
+
+.cert-issuer-pill {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+  border-radius: var(--r-pill);
+  background: var(--bg2);
+  color: var(--text2);
+}
+
+.cert-verified-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #10b981;
+}
+
+.cert-card-title {
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 0.6rem;
+  letter-spacing: -0.3px;
+}
+
+.cert-card-dates {
+  font-family: var(--mono);
+  font-size: 0.76rem;
+  color: var(--text3);
+  margin-bottom: 1.1rem;
+}
+
+/* "What I Learned" Section */
+.cert-learned-section {
+  background: var(--bg2);
+  border-radius: var(--r-sm);
+  padding: 1rem 1.15rem;
+  margin-bottom: 1.25rem;
+  border: 1px solid var(--border);
+}
+
+.learned-heading {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--accent-gold);
+  margin-bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.learned-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.learned-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--text2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.4s var(--ease), transform 0.4s var(--ease);
+}
+
+.learned-item.revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.learned-diamond {
+  color: var(--accent-gold);
+  font-size: 0.65rem;
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* Skills Tags */
+.cert-skills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.skill-tag {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text2);
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-pill);
+  padding: 2px 8px;
+}
+
+/* Card Actions */
+.cert-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--border);
+}
+
+.card-action-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.55rem 0.85rem;
+  border-radius: var(--r-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  transition: all var(--fast);
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text);
+}
+
+.card-action-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  border-color: var(--text);
+}
+
+.card-action-btn.primary {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .card-action-btn.primary {
+  background: #f3f3f1;
+  color: #0c0d10;
+}
+
+/* --------------------------------------------------------------------------
+   8. FLIP FLYING LOGO TRAJECTORY (Smooth Curved Bezier Flights)
+   -------------------------------------------------------------------------- */
+.logo-flight-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.flying-logo-clone {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1.5px solid var(--border2);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform, opacity;
+  z-index: 10000;
+}
+
+[data-theme="dark"] .flying-logo-clone {
+  background: #1e212b;
+}
+
+.flying-logo-clone img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: contain;
+}
+
+/* --------------------------------------------------------------------------
+   9. FLOATING ACTION TOOLBAR
+   -------------------------------------------------------------------------- */
+.cert-floating-toolbar {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: var(--card-glass);
+  border: 1px solid var(--border2);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  padding: 0.5rem 1rem;
+  border-radius: var(--r-pill);
+  box-shadow: var(--sh-lg);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  z-index: 90;
+  transition: transform 0.4s var(--spring);
+}
+
+.cert-floating-toolbar.visible {
+  transform: translateX(-50%) translateY(0);
+}
+
+.float-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: all var(--fast);
+}
+
+.float-btn:hover {
+  background: rgba(17, 17, 17, 0.08);
+}
+
+[data-theme="dark"] .float-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.float-btn.stack-action-btn {
+  background: var(--accent);
+  color: var(--bg);
+}
+
+[data-theme="dark"] .float-btn.stack-action-btn {
+  background: #f3f3f1;
+  color: #0c0d10;
+}
+
+.toolbar-divider {
+  width: 1px;
+  height: 20px;
+  background: var(--border2);
+}
+
+/* --------------------------------------------------------------------------
+   10. LIGHTBOX ZOOM MODAL
+   -------------------------------------------------------------------------- */
+.cert-lightbox-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s var(--ease);
+}
+
+.cert-lightbox-overlay.active {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.lightbox-modal-card {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border2);
+  border-radius: var(--r-lg);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4);
+  max-width: 900px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  transform: scale(0.92);
+  transition: transform 0.35s var(--spring);
+}
+
+.cert-lightbox-overlay.active .lightbox-modal-card {
+  transform: scale(1);
+}
+
+.lightbox-close-btn {
+  position: absolute;
+  top: 1.25rem;
+  right: 1.25rem;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border2);
+  background: var(--card);
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 10;
+  transition: all var(--fast);
+}
+
+.lightbox-close-btn:hover {
+  background: var(--text);
+  color: var(--bg);
+  transform: scale(1.08);
+}
+
+.lightbox-modal-body {
+  padding: 2.2rem;
+}
+
+.lightbox-preview-wrap {
+  width: 100%;
+  max-height: 520px;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--bg2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+  border: 1px solid var(--border);
+}
+
+.lightbox-preview-img {
+  max-width: 100%;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+.lightbox-info-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.lightbox-title {
+  font-family: var(--serif);
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.lightbox-meta-tag {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--text3);
+}
+
+.lightbox-actions {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+/* --------------------------------------------------------------------------
+   11. ACCESSIBILITY: REDUCED MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .deck-stack {
+    animation: none !important;
+  }
+
+  .flying-logo-clone {
+    display: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. RESPONSIVE BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (max-width: 768px) {
+  .cert-nav-inner {
+    padding: 0.85rem 1.25rem;
+  }
+
+  .cert-nav-center {
+    display: none;
+  }
+
+  .cert-stage {
+    padding: 1.5rem 1rem 5rem;
+  }
+
+  .cert-main-title {
+    font-size: 2.2rem;
+  }
+
+  .deck-stack {
+    width: 320px;
+    height: 480px;
+  }
+
+  .cover-card-inner {
+    padding: 1.6rem 1.25rem;
+  }
+
+  .cover-title {
+    font-size: 1.65rem;
+  }
+
+  .badge-cluster-rosette {
+    width: 190px;
+    height: 190px;
+  }
+
+  .cluster-logo-badge {
+    width: 42px;
+    height: 42px;
+  }
+
+  .cluster-img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .cluster-logo-badge.oracle-cluster {
+    top: 8px;
+    left: 74px;
+  }
+
+  .lightbox-modal-body {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bhanushree G — Data Science Student | Software Developer Engineer</title>
+  <meta name="description"
+    content="Portfolio of Bhanushree G — Data Science Student and Software Developer Engineer at Nagarjuna College of Engineering and Technology. CGPA 8.40+, LeetCode 50+, HackerRank 5-Star, SIH 2026 Internal Hackathon Shortlisted.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;0,900;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=7.0">
+</head>
+
+<body>
+
+  <!-- ======================================================================
+       1. NAVIGATION HEADER (Minimalist Pill Bar + Active Highlighting)
+       ====================================================================== -->
+  <header class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo" aria-label="Bhanushree G Home">
+        Bhanushree G
+      </a>
+
+      <!-- Center Pill Navigation -->
+      <nav class="nav-pill-group" aria-label="Primary navigation">
+        <a href="#hero" class="nav-link active" data-section="hero">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a href="#about" class="nav-link" data-section="about">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+            <circle cx="12" cy="7" r="4"></circle>
+          </svg>
+          <span>About</span>
+        </a>
+        <a href="#education" class="nav-link" data-section="education">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+            <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+          </svg>
+          <span>Education</span>
+        </a>
+        <a href="#skills" class="nav-link" data-section="skills">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon
+              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2">
+            </polygon>
+          </svg>
+          <span>Skills</span>
+        </a>
+        <a href="#projects" class="nav-link" data-section="projects">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span>Projects</span>
+        </a>
+        <a href="#achievements" class="nav-link" data-section="achievements">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"></path>
+            <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"></path>
+            <path d="M4 22h16"></path>
+            <path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"></path>
+            <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"></path>
+            <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"></path>
+          </svg>
+          <span>Achievements</span>
+        </a>
+        <a href="#certifications" class="nav-link" data-section="certifications">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="8" r="7"></circle>
+            <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
+          </svg>
+          <span>Certifications</span>
+        </a>
+        <a href="#contact" class="nav-link" data-section="contact">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+          <span>Contact</span>
+        </a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="nav-right">
+        <button class="nav-icon-btn" id="searchTrigger" aria-label="Search portfolio (Cmd/Ctrl + K)"
+          title="Quick Search (⌘K)">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <kbd class="kbd-hint">⌘K</kbd>
+        </button>
+
+        <button class="nav-icon-btn" id="themeToggleBtn" aria-label="Toggle Light/Dark theme" title="Switch Theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <a href="#contact" class="nav-cta">Connect</a>
+
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#hero" class="mobile-link">Home</a>
+      <a href="#about" class="mobile-link">About</a>
+      <a href="#education" class="mobile-link">Education</a>
+      <a href="#skills" class="mobile-link">Skills</a>
+      <a href="#projects" class="mobile-link">Projects</a>
+      <a href="#achievements" class="mobile-link">Achievements</a>
+      <a href="#certifications" class="mobile-link">Certifications</a>
+      <a href="#contact" class="mobile-link">Contact</a>
+      <button class="mobile-search-btn" type="button" onclick="openCommandPaletteFromMenu()">
+        🔍 Quick Search Spotlight (⌘K)
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ====================================================================
+         2. HERO SECTION (Editorial Layout + Portrait + Impact Stats Bar)
+         ==================================================================== -->
+    <section class="hero" id="hero">
+      <div class="hero-watermark" aria-hidden="true">Bhanushree G</div>
+
+      <div class="hero-container">
+        <div class="hero-content">
+          <div class="hero-eyebrow">
+            <span class="eyebrow-dot"></span>
+            <span>Portfolio · B.E. CSE (Data Science)</span>
+          </div>
+
+          <h1 class="hero-name">Bhanushree G</h1>
+          <p class="hero-role">Data Science Student <span class="role-sep">|</span> Software Developer Engineer</p>
+
+          <!-- Social Icon Strip -->
+          <div class="hero-socials" aria-label="Social Links">
+            <a href="https://www.linkedin.com/in/bhanugowda05" target="_blank" rel="noopener noreferrer"
+              class="hero-social-icon" title="LinkedIn Profile" aria-label="LinkedIn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 8.76a1.62 1.62 0 1 0 0-3.24 1.62 1.62 0 0 0 0 3.24M7.86 18.5V10.13H5.07V18.5h2.79z" />
+              </svg>
+            </a>
+            <a href="https://github.com/BhanuGowda05/" target="_blank" rel="noopener noreferrer"
+              class="hero-social-icon" title="GitHub Repositories" aria-label="GitHub">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path fill-rule="evenodd" clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+              </svg>
+            </a>
+            <a href="https://leetcode.com/u/BhanugGowda05/" target="_blank" rel="noopener noreferrer"
+              class="hero-social-icon" title="LeetCode Profile" aria-label="LeetCode">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M13.483 0a1.374 1.374 0 0 0-.961.438L7.116 6.226l-3.854 4.126a5.266 5.266 0 0 0-1.209 2.104 5.35 5.35 0 0 0-.125.513 5.527 5.527 0 0 0 .062 2.362 5.83 5.83 0 0 0 .349 1.017 5.938 5.938 0 0 0 4.818 3.805 5.833 5.833 0 0 0 3.236-.635 5.814 5.814 0 0 0 2.228-2.09l3.456-4.502a1.376 1.376 0 0 0-.215-1.93 1.376 1.376 0 0 0-1.93.215l-3.456 4.503a3.07 3.07 0 0 1-1.18 1.107 3.09 3.09 0 0 1-1.714.337 3.14 3.14 0 0 1-2.553-2.015 3.09 3.09 0 0 1-.186-.539 2.925 2.925 0 0 1-.033-1.252 2.79 2.79 0 0 1 .641-1.116l3.855-4.126 5.405-5.788A1.374 1.374 0 0 0 13.483 0zm-2.88 8.44a1.376 1.376 0 0 0-1.376 1.376v2.752a1.376 1.376 0 0 0 2.752 0V9.816a1.376 1.376 0 0 0-1.376-1.376zm5.504 2.752a1.376 1.376 0 0 0-1.376 1.376v2.752a1.376 1.376 0 0 0 2.752 0v-2.752a1.376 1.376 0 0 0-1.376-1.376z" />
+              </svg>
+            </a>
+            <a href="https://www.hackerrank.com/profile/BhanuGowda05" target="_blank" rel="noopener noreferrer"
+              class="hero-social-icon" title="HackerRank Profile (5-Star)" aria-label="HackerRank">
+              <span style="font-family:var(--mono); font-weight:800; font-size:0.78rem;">HR</span>
+            </a>
+            <a href="#contact" class="hero-social-icon" title="Direct Contact" aria-label="Email Contact">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+                <polyline points="22,6 12,13 2,6"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Primary Action Buttons -->
+          <div class="hero-cta-row">
+            <button type="button" class="btn-gold-pill" onclick="downloadResume()">
+              <span class="btn-circle-icon">↓</span>
+              <span>DOWNLOAD RESUME</span>
+              <span class="btn-format-tag">PDF / TXT</span>
+            </button>
+
+            <a href="#projects" class="btn-outline-pill">
+              <span>View Projects</span>
+              <span class="btn-arrow">→</span>
+            </a>
+          </div>
+
+          <!-- Editorial Quote / Introduction -->
+          <div class="hero-intro-quote">
+            <div class="editorial-dots" aria-hidden="true"><span></span><span></span></div>
+            <p>
+              Computer Science &amp; Data Science undergraduate building reliable software applications, practicing
+              algorithmic problem solving, and exploring practical AI and data-driven systems.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Portrait Stage (Actual Uploaded Professional Photograph) -->
+        <div class="hero-portrait-wrap">
+          <div class="hero-portrait-glow" aria-hidden="true"></div>
+          <picture>
+            <source srcset="assets/bhanushree-portrait-cutout.webp?v=6.0" type="image/webp">
+            <img src="assets/bhanushree-portrait-cutout.png?v=6.0"
+              onerror="this.onerror=null;this.src='assets/bhanushree-portrait.jpg';"
+              alt="Bhanushree G — Data Science Student and Software Developer Engineer" class="hero-portrait-img"
+              loading="eager">
+          </picture>
+        </div>
+      </div>
+
+      <!-- Bottom Impact Statistics Strip (Reference Photo Matched) -->
+      <div class="hero-impact-bar" id="heroStatsBar">
+        <div class="impact-label-block">
+          <span class="impact-since">— SINCE 2024</span>
+          <span class="impact-heading">Impact at a glance</span>
+        </div>
+
+        <div class="impact-stats-grid" id="heroStatsGrid">
+          <!-- Populated dynamically with animated count-up from portfolio_data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. ABOUT ME SECTION
+         ==================================================================== -->
+    <section class="section-block section-about" id="about">
+      <div class="container">
+        <div class="section-header-block reveal-on-scroll">
+          <div class="section-eyebrow">01 · ABOUT ME</div>
+          <h2 class="section-title">Combining Data Science Insight with Clean Software Engineering</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-story-col reveal-on-scroll">
+            <p class="about-lead">
+              I am <strong>Bhanushree G</strong>, an undergraduate Computer Science &amp; Engineering student
+              specializing in <strong>Data Science</strong> at <strong>Nagarjuna College of Engineering and
+                Technology</strong> (2024 – 2028), maintaining an academic standing of <strong>8.40+ CGPA</strong>.
+            </p>
+            <p class="about-body">
+              My engineering journey is centered on mastering core computer science fundamentals—programming in
+              <strong>C, Python, Java, and SQL</strong>, along with structured <strong>Data Structures &amp;
+                Algorithms</strong>—and applying them to build meaningful, practical software projects.
+            </p>
+            <p class="about-body">
+              Beyond classroom coursework, I continuously sharpen my problem-solving precision across <strong>LeetCode
+                (50+ problems solved)</strong> and <strong>HackerRank (5-Star Rating)</strong>, collaborate in team
+              hackathons such as <strong>SIH 2026</strong>, and explore Data Analysis, Full Stack Development, and
+              Artificial Intelligence.
+            </p>
+
+            <!-- Career Objectives Box -->
+            <div class="career-objective-card">
+              <div class="objective-badge">CAREER OBJECTIVE</div>
+              <p>
+                Seeking Software Developer Engineer and Data Science internship opportunities where I can contribute
+                strong analytical thinking, clean code, collaborative teamwork, and eagerness to learn on real-world
+                engineering challenges.
+              </p>
+            </div>
+          </div>
+
+          <div class="about-details-col reveal-on-scroll">
+            <!-- Technical Interests -->
+            <div class="about-card">
+              <h3 class="about-card-heading">Core Focus &amp; Technical Interests</h3>
+              <div class="interest-grid">
+                <div class="interest-item">
+                  <span class="interest-icon">📊</span>
+                  <div>
+                    <strong>Data Science &amp; Analysis</strong>
+                    <span>Extracting structured insights, exploratory analysis, and visualization</span>
+                  </div>
+                </div>
+                <div class="interest-item">
+                  <span class="interest-icon">💻</span>
+                  <div>
+                    <strong>Software Development</strong>
+                    <span>Writing modular, maintainable, well-structured applications</span>
+                  </div>
+                </div>
+                <div class="interest-item">
+                  <span class="interest-icon">🧩</span>
+                  <div>
+                    <strong>Programming &amp; DSA</strong>
+                    <span>Strong problem solving in C, Python, Java &amp; algorithmic logic</span>
+                  </div>
+                </div>
+                <div class="interest-item">
+                  <span class="interest-icon">🤖</span>
+                  <div>
+                    <strong>AI &amp; Emerging Tech</strong>
+                    <span>Artificial Intelligence fundamentals and data-driven workflows</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Academic Quick Facts -->
+            <div class="about-facts-grid">
+              <div class="fact-tile">
+                <span class="fact-label">Degree &amp; Specialization</span>
+                <span class="fact-value">B.E. CSE (Data Science)</span>
+              </div>
+              <div class="fact-tile">
+                <span class="fact-label">Institution</span>
+                <span class="fact-value">Nagarjuna College of Engg. &amp; Tech.</span>
+              </div>
+              <div class="fact-tile">
+                <span class="fact-label">Timeline &amp; CGPA</span>
+                <span class="fact-value">2024 – 2028 · 8.40+ CGPA</span>
+              </div>
+              <div class="fact-tile">
+                <span class="fact-label">Location</span>
+                <span class="fact-value">Bengaluru, India</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         4. EDUCATION JOURNEY (5-Stage Interactive Connected Timeline)
+         ==================================================================== -->
+    <section class="section-block section-education" id="education">
+      <div class="container">
+        <div class="section-top-row reveal-on-scroll">
+          <div>
+            <div class="section-eyebrow">02 · ACADEMICS</div>
+            <h2 class="section-title">Education Journey</h2>
+          </div>
+
+          <div class="edu-view-controls" aria-label="Timeline controls">
+            <button type="button" class="pill-filter-btn active" data-edu-filter="all">All Milestones (5)</button>
+            <button type="button" class="pill-filter-btn" data-edu-filter="ug">Focus: B.E. Data Science</button>
+          </div>
+        </div>
+
+        <!-- Horizontal Connected Timeline (Desktop) -> Vertical Connected Timeline (Tablet/Mobile) -->
+        <div class="edu-timeline-wrapper reveal-on-scroll" id="eduTimelineWrapper">
+          <div class="edu-axis-track" aria-hidden="true">
+            <div class="edu-axis-progress" id="eduAxisProgress"></div>
+          </div>
+
+          <div class="edu-milestones-grid" id="eduMilestonesGrid">
+            <!-- Populated cleanly from portfolio_data.js -->
+          </div>
+        </div>
+
+        <!-- Interactive Milestone Detail Spotlight Panel -->
+        <div class="edu-detail-panel reveal-on-scroll" id="eduDetailPanel">
+          <!-- Populated when clicking/selecting any milestone -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. TECHNICAL SKILLS SECTION (Reference Filtered Grid Layout)
+         ==================================================================== -->
+    <section class="section-block section-skills" id="skills">
+      <div class="container">
+        <div class="section-top-row reveal-on-scroll">
+          <div>
+            <div class="section-eyebrow">03 · CAPABILITIES</div>
+            <h2 class="section-title">Technical Skills</h2>
+          </div>
+
+          <div class="skills-filter-bar" id="skillsFilterBar" role="tablist" aria-label="Filter skills by category">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <div class="skills-cards-grid reveal-on-scroll" id="skillsCardsGrid">
+          <!-- Populated dynamically from portfolio_data.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         6. PROJECTS SECTION (Editable Showcase Slots — Zero Fake Data)
+         ==================================================================== -->
+    <section class="section-block section-projects" id="projects">
+      <div class="container">
+        <div class="section-top-row reveal-on-scroll">
+          <div>
+            <div class="section-eyebrow">04 · SELECTED WORKS</div>
+            <h2 class="section-title">Projects Showcase</h2>
+            <p class="section-lead">
+              Featured GitHub repositories covering full-stack software development, AI-powered engine health
+              monitoring, and personal data protection systems.
+            </p>
+          </div>
+
+          <div class="projects-filter-bar" id="projectsFilterBar">
+            <button type="button" class="pill-filter-btn active" data-proj-filter="all">All (3)</button>
+            <button type="button" class="pill-filter-btn" data-proj-filter="application">Applications</button>
+            <button type="button" class="pill-filter-btn" data-proj-filter="ai">AI &amp; Digital Twin</button>
+            <button type="button" class="pill-filter-btn" data-proj-filter="security">Data Protection</button>
+          </div>
+        </div>
+
+        <div class="projects-grid reveal-on-scroll" id="projectsGrid">
+          <!-- Populated dynamically from portfolio_data.js -->
+        </div>
+
+        <div class="section-center-cta reveal-on-scroll">
+          <a href="https://github.com/BhanuGowda05/" target="_blank" rel="noopener noreferrer" class="btn-outline-pill">
+            <span>View GitHub Profile (BhanuGowda05)</span>
+            <span>↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         7. SIH 2026 & CODING ACHIEVEMENTS SECTION
+         ==================================================================== -->
+    <section class="section-block section-achievements" id="achievements">
+      <div class="container">
+        <div class="section-header-block reveal-on-scroll">
+          <div class="section-eyebrow">05 · RECOGNITION &amp; CODING PROFILES</div>
+          <h2 class="section-title">SIH 2026 &amp; Coding Achievements</h2>
+        </div>
+
+        <!-- Featured SIH 2026 Highlight Card -->
+        <div class="sih-highlight-card reveal-on-scroll" id="sihHighlightCard">
+          <div class="sih-left">
+            <div class="sih-badge-row">
+              <span class="sih-gold-pill">SMART INDIA HACKATHON 2026</span>
+              <span class="sih-status-pill">Internal Hackathon · Team Shortlisted</span>
+            </div>
+
+            <h3 class="sih-title">Internal SIH 2026 Participation &amp; Shortlisting</h3>
+            <p class="sih-statement">
+              Participated in the <strong>Internal Smart India Hackathon (SIH) 2026</strong>. Our team was shortlisted
+              to submit the problem statement for the final SIH selection process.
+            </p>
+
+            <!-- Dedicated SIH 2026 Metadata -->
+            <div class="sih-meta-grid">
+              <div class="sih-meta-box">
+                <span class="sih-meta-label">Problem Statement Title</span>
+                <span class="sih-meta-value" id="sihProblemSlot">National Weather Big Data Analytics Platform</span>
+              </div>
+              <div class="sih-meta-box">
+                <span class="sih-meta-label">Team Name</span>
+                <span class="sih-meta-value" id="sihTeamSlot">PIXEL_PREDATORS</span>
+              </div>
+              <div class="sih-meta-box">
+                <span class="sih-meta-label">Team Members</span>
+                <span class="sih-meta-value" id="sihMembersSlot">Bhanushree G, Subham Kumar Singh, Biplab Mahapatra,
+                  Vinayak, Prince Kumar, Pallabi Mandal</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="sih-right">
+            <div class="sih-media-frame sih-media-has-cert" onclick="openCertLightbox('sih-2026-internal')"
+              role="button" tabindex="0" aria-label="Inspect SIH 2026 Participation Certificate">
+              <img src="assets/certifications/sih-2026.webp"
+                onerror="this.onerror=null;this.src='assets/certifications/sih-2026.jpg';"
+                alt="Internal Hackathon for Smart India Hackathon 2026 Certificate — Bhanushree G"
+                class="sih-cert-preview-img" loading="lazy">
+              <div class="sih-cert-caption">SIH 2026 Participation Certificate · Click to Zoom</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Coding Profiles & Technical Events Grid -->
+        <div class="coding-achievements-grid reveal-on-scroll">
+          <!-- LeetCode -->
+          <article class="achieve-profile-card">
+            <div class="achieve-card-top">
+              <div class="achieve-platform-badge leetcode-badge">LC</div>
+              <span class="achieve-stat-pill">50+ Solved</span>
+            </div>
+            <h3 class="achieve-card-title">LeetCode Problem Solving</h3>
+            <p class="achieve-card-desc">
+              Consistent practice in Data Structures &amp; Algorithms with <strong>50+ problems solved</strong> across
+              arrays, strings, recursion, and core problem-solving patterns.
+            </p>
+            <div class="achieve-card-footer">
+              <a href="https://leetcode.com/u/BhanugGowda05/" target="_blank" rel="noopener noreferrer"
+                class="achieve-link">
+                <span>leetcode.com/u/BhanugGowda05</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- HackerRank -->
+          <article class="achieve-profile-card">
+            <div class="achieve-card-top">
+              <div class="achieve-platform-badge hackerrank-badge">HR</div>
+              <span class="achieve-stat-pill gold">★★★★★ 5-Star Rating</span>
+            </div>
+            <h3 class="achieve-card-title">HackerRank 5-Star Rating</h3>
+            <p class="achieve-card-desc">
+              Earned a <strong>5-Star Rating</strong> demonstrating verified proficiency in structured programming,
+              problem solving, and foundational CS logic.
+            </p>
+            <div class="achieve-slots-note">
+              <span>Editable Badges &amp; Certificate Links Supported</span>
+            </div>
+            <div class="achieve-card-footer">
+              <a href="https://www.hackerrank.com/profile/BhanuGowda05" target="_blank" rel="noopener noreferrer"
+                class="achieve-link" id="hackerrankProfileLink">
+                <span>hackerrank.com/profile/BhanuGowda05</span>
+                <span>↗</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- Academic & Technical Events -->
+          <article class="achieve-profile-card">
+            <div class="achieve-card-top">
+              <div class="achieve-platform-badge academic-badge">★</div>
+              <span class="achieve-stat-pill">8.40+ CGPA</span>
+            </div>
+            <h3 class="achieve-card-title">Competitions, Hackathons &amp; Academics</h3>
+            <p class="achieve-card-desc">
+              Strong academic track record (<strong>8.40+ CGPA</strong>) paired with active participation in college
+              coding contests, hackathons (SIH 2026), and technical workshops.
+            </p>
+            <div class="achieve-slots-note">
+              <span>Expandable for future event awards &amp; milestones</span>
+            </div>
+            <div class="achieve-card-footer">
+              <a href="#growth" class="achieve-link">
+                <span>View Workshops &amp; Events</span>
+                <span>↓</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. CERTIFICATIONS SECTION (Gallery + Interactive 3D Deck Toggle)
+         ==================================================================== -->
+    <section class="section-block section-certifications" id="certifications">
+      <div class="container">
+        <div class="section-top-row reveal-on-scroll">
+          <div>
+            <div class="section-eyebrow">06 · CREDENTIALS &amp; SPECIALIZATIONS</div>
+            <h2 class="section-title">Certifications</h2>
+          </div>
+
+          <div class="cert-controls-row">
+            <button type="button" class="btn-dark-pill" id="toggleDeckBtn">
+              <span id="toggleDeckIcon">🗂️</span>
+              <span id="toggleDeckLabel">Stack into 3D Deck</span>
+            </button>
+            <a href="certifications.html" class="pill-filter-btn" title="Open dedicated full-screen 3D Deck showcase">
+              Full 3D Showcase ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Category Filters -->
+        <div class="cert-filter-bar reveal-on-scroll" id="inlineCertFilters">
+          <button type="button" class="pill-filter-btn active" data-cert-filter="all">All Credentials (7)</button>
+          <button type="button" class="pill-filter-btn" data-cert-filter="sih">SIH 2026</button>
+          <button type="button" class="pill-filter-btn" data-cert-filter="codechef">CodeChef</button>
+          <button type="button" class="pill-filter-btn" data-cert-filter="oracle">Oracle</button>
+          <button type="button" class="pill-filter-btn" data-cert-filter="redhat">Red Hat</button>
+          <button type="button" class="pill-filter-btn" data-cert-filter="infosys">Infosys Springboard</button>
+        </div>
+
+        <!-- Optional Stacked Deck Preview Mode (Toggled via "Stack into 3D Deck") -->
+        <div class="inline-deck-stage" id="inlineDeckStage" hidden>
+          <div class="inline-deck-card" id="inlineDeckTrigger" role="button" tabindex="0"
+            aria-label="Click to explore certifications grid">
+            <div class="deck-back-sheet sheet-1" aria-hidden="true"></div>
+            <div class="deck-back-sheet sheet-2" aria-hidden="true"></div>
+            <div class="deck-front-face">
+              <div class="deck-face-top">
+                <span class="deck-tag">CERTIFICATE DECK</span>
+                <span class="deck-count">7 CREDENTIALS</span>
+              </div>
+              <h3 class="deck-face-title">My Certifications</h3>
+              <p class="deck-face-sub">SIH 2026 · CodeChef · Oracle · Red Hat · Infosys</p>
+              <div class="deck-logo-cluster">
+                <span class="cluster-badge"><img src="assets/certifications/logos/sih.svg" alt="SIH 2026"></span>
+                <span class="cluster-badge"><img src="assets/certifications/logos/codechef.svg" alt="CodeChef"></span>
+                <span class="cluster-badge"><img src="assets/certifications/logos/oracle.svg" alt="Oracle"></span>
+                <span class="cluster-badge"><img src="assets/certifications/logos/redhat.svg" alt="Red Hat"></span>
+                <span class="cluster-badge"><img src="assets/certifications/logos/infosys.svg"
+                    alt="Infosys Springboard"></span>
+              </div>
+              <span class="deck-tap-hint">Tap to spread gallery →</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Responsive Certifications Grid -->
+        <div class="certs-gallery-grid reveal-on-scroll" id="inlineCertsGrid">
+          <!-- Populated cleanly from certifications_data.js / certifications.json -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. ADDITIONAL SECTIONS: WORKSHOPS, EXPERIENCE READINESS & RESUME
+         ==================================================================== -->
+    <section class="section-block section-growth" id="growth">
+      <div class="container">
+        <div class="section-header-block reveal-on-scroll">
+          <div class="section-eyebrow">07 · CONTINUOUS LEARNING &amp; RESUME</div>
+          <h2 class="section-title">Workshops, Events &amp; Experience Readiness</h2>
+        </div>
+
+        <div class="growth-cards-grid reveal-on-scroll">
+          <div class="growth-card">
+            <div class="growth-icon">🛠️</div>
+            <h3>Workshops &amp; Technical Events</h3>
+            <p>
+              Actively attending technical workshops, college hackathons (SIH 2026), and hands-on sessions covering Data
+              Science workflows, Git collaboration, and Software Engineering practices.
+            </p>
+            <span class="growth-tag">Editable for Upcoming Event Logs</span>
+          </div>
+
+          <div class="growth-card">
+            <div class="growth-icon">💼</div>
+            <h3>Internship &amp; Software Developer Engineer Readiness</h3>
+            <p>
+              Open to Software Developer Engineer and Data Science internship roles. Ready to apply C, Python, Java,
+              SQL, Full Stack skills, and analytical problem solving inside collaborative engineering teams.
+            </p>
+            <span class="growth-tag">Available for Internships</span>
+          </div>
+
+          <div class="growth-card">
+            <div class="growth-icon">📖</div>
+            <h3>Self-Directed Technical Exploration</h3>
+            <p>
+              Continuously deepening knowledge across Data Science fundamentals, Full Stack development, database design
+              (MySQL), and clean code principles through structured practice and project building.
+            </p>
+            <span class="growth-tag">Continuous Learner</span>
+          </div>
+        </div>
+
+        <!-- Dedicated Resume Section Banner -->
+        <div class="resume-banner reveal-on-scroll" id="resume">
+          <div class="resume-banner-left">
+            <div class="section-eyebrow">CURRICULUM VITAE</div>
+            <h3 class="resume-banner-title">Download Bhanushree G's Resume</h3>
+            <p class="resume-banner-desc">
+              Complete summary of B.E. CSE (Data Science) academic profile (CGPA: 8.40+), technical skills, coding
+              achievements (LeetCode 50+, HackerRank 5-Star), SIH 2026 shortlisting, and verified certifications.
+            </p>
+          </div>
+          <div class="resume-banner-actions">
+            <button type="button" class="btn-gold-pill" onclick="downloadResume()">
+              <span class="btn-circle-icon">↓</span>
+              <span>DOWNLOAD RESUME</span>
+            </button>
+            <button type="button" class="btn-outline-pill" onclick="printResumeSummary()">
+              <span>Print / Save as PDF</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         10. CONTACT SECTION
+         ==================================================================== -->
+    <section class="section-block section-contact" id="contact">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-left reveal-on-scroll">
+            <div class="section-eyebrow">08 · CONNECT</div>
+            <h2 class="section-title">Let's Connect &amp; Build Meaningfully</h2>
+            <p class="contact-desc">
+              Open to Software Developer Engineer &amp; Data Science internships, technical collaborations, hackathons,
+              and recruiter conversations. Reach out directly via email or any profile below.
+            </p>
+
+            <div class="contact-links-list">
+              <div class="contact-card-item">
+                <div class="contact-icon-circle">✉️</div>
+                <div class="contact-meta">
+                  <span class="contact-label">Email Address</span>
+                  <span class="contact-val" id="contactEmailText">bhanushreeg.dev@gmail.com</span>
+                </div>
+                <button type="button" class="copy-email-btn" onclick="copyEmail()">Copy</button>
+              </div>
+
+              <a href="https://www.linkedin.com/in/bhanugowda05" target="_blank" rel="noopener noreferrer"
+                class="contact-card-item">
+                <div class="contact-icon-circle">in</div>
+                <div class="contact-meta">
+                  <span class="contact-label">LinkedIn</span>
+                  <span class="contact-val">linkedin.com/in/bhanugowda05</span>
+                </div>
+                <span class="contact-ext">↗</span>
+              </a>
+
+              <a href="https://github.com/BhanuGowda05/" target="_blank" rel="noopener noreferrer"
+                class="contact-card-item">
+                <div class="contact-icon-circle">gh</div>
+                <div class="contact-meta">
+                  <span class="contact-label">GitHub</span>
+                  <span class="contact-val">github.com/BhanuGowda05</span>
+                </div>
+                <span class="contact-ext">↗</span>
+              </a>
+
+              <a href="https://leetcode.com/u/BhanugGowda05/" target="_blank" rel="noopener noreferrer"
+                class="contact-card-item">
+                <div class="contact-icon-circle">lc</div>
+                <div class="contact-meta">
+                  <span class="contact-label">LeetCode</span>
+                  <span class="contact-val">leetcode.com/u/BhanugGowda05</span>
+                </div>
+                <span class="contact-ext">↗</span>
+              </a>
+
+              <a href="https://www.hackerrank.com/profile/BhanuGowda05" target="_blank" rel="noopener noreferrer"
+                class="contact-card-item">
+                <div class="contact-icon-circle">hr</div>
+                <div class="contact-meta">
+                  <span class="contact-label">HackerRank</span>
+                  <span class="contact-val">hackerrank.com/profile/BhanuGowda05</span>
+                </div>
+                <span class="contact-ext">↗</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="contact-right reveal-on-scroll">
+            <form class="contact-form-card" id="contactForm" onsubmit="handleContactSubmit(event)">
+              <h3 class="form-heading">Send a Direct Message</h3>
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="cName">Your Name</label>
+                  <input type="text" id="cName" placeholder="Recruiter / Collaborator Name" required>
+                </div>
+                <div class="form-field">
+                  <label for="cEmail">Email Address</label>
+                  <input type="email" id="cEmail" placeholder="name@company.com" required>
+                </div>
+              </div>
+              <div class="form-field">
+                <label for="cSubject">Subject</label>
+                <input type="text" id="cSubject" placeholder="Internship Opportunity / Project Collaboration">
+              </div>
+              <div class="form-field">
+                <label for="cMsg">Message</label>
+                <textarea id="cMsg" rows="4" placeholder="Share details about the opportunity or discussion..."
+                  required></textarea>
+              </div>
+              <div id="formSuccess" class="form-feedback" hidden>
+                ✓ Message prepared! Opening your mail client or noting your inquiry — thank you for reaching out.
+              </div>
+              <button type="submit" class="btn-dark-submit">
+                <span>Send Message</span>
+                <span>→</span>
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       FOOTER
+       ====================================================================== -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">Bhanushree G</div>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#achievements">Achievements</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <div class="footer-copy">&copy; 2026 Bhanushree G · Data Science Student &amp; Software Developer Engineer</div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       MODALS: SPOTLIGHT SEARCH (⌘K), PROJECT DETAILS & CERTIFICATE LIGHTBOX
+       ====================================================================== -->
+  <div class="modal-overlay" id="searchModalOverlay" aria-hidden="true">
+    <div class="modal-box cmd-box">
+      <div class="cmd-header">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="cmdSearchInput" placeholder="Jump to section, skill, certification, or action..."
+          autocomplete="off">
+        <button type="button" class="esc-btn" onclick="closeSearchModal()">ESC</button>
+      </div>
+      <ul class="cmd-list" id="cmdResultsList"></ul>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="projectModalOverlay" aria-hidden="true">
+    <div class="modal-box detail-modal-box">
+      <button type="button" class="modal-close-x" onclick="closeProjectModal()"
+        aria-label="Close project details">✕</button>
+      <div id="projectModalContent"></div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="certLightboxOverlay" aria-hidden="true">
+    <div class="modal-box cert-modal-box">
+      <button type="button" class="modal-close-x" onclick="closeCertLightbox()"
+        aria-label="Close certificate preview">✕</button>
+      <div id="certLightboxContent"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="portfolio_data.js?v=7.0"></script>
+  <script src="certifications_data.js?v=7.0"></script>
+  <script src="app.js?v=7.0"></script>
+</body>
+
+</html>

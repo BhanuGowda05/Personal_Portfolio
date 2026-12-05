@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <defs>
+    <linearGradient id="infosysGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0088dd"/>
+      <stop offset="100%" stop-color="#005b99"/>
+    </linearGradient>
+    <filter id="infoGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#007CC3" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+  <!-- Background Badge Disk -->
+  <circle cx="50" cy="50" r="46" fill="#ffffff" stroke="rgba(0, 124, 195, 0.2)" stroke-width="2" filter="url(#infoGlow)"/>
+  <circle cx="50" cy="50" r="42" fill="url(#infosysGrad)"/>
+  
+  <!-- Springboard Compass Leaf / Arc Accent -->
+  <path d="M 32 68 Q 68 68 68 32 Q 50 56 32 68 Z" fill="#22c55e" opacity="0.9"/>
+  
+  <!-- Infosys Monogram / Script 'inf' Typography -->
+  <text x="50" y="44" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="900" font-size="14" fill="#ffffff" text-anchor="middle" letter-spacing="1">Infosys</text>
+  <text x="50" y="58" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-weight="700" font-size="7.5" fill="#e0f2fe" text-anchor="middle" letter-spacing="1.2">SPRINGBOARD</text>
+</svg>

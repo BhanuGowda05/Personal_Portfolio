@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <circle cx="32" cy="32" r="30" fill="#141412" stroke="#f4b41a" stroke-width="3"/>
+  <text x="32" y="29" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="14" fill="#f4b41a">SIH</text>
+  <text x="32" y="44" text-anchor="middle" font-family="Arial, sans-serif" font-weight="700" font-size="11" fill="#ffffff">2026</text>
+</svg>

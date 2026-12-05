@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Certifications & Accreditations — Bhanushree G</title>
+  <meta name="description" content="Verified professional certifications and technical credentials of Bhanushree G — Oracle Cloud, Red Hat Enterprise Java, Infosys Springboard Software Engineering & DevOps.">
+
+  <!-- Editorial Typography matching Portfolio -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,800;0,900;1,400;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="certifications.css?v=1.0">
+
+  <!-- GSAP Animation Library for FLIP curved logo flight and spring transitions -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+</head>
+<body>
+
+  <!-- ======================================================================
+       NAVIGATION BAR — Matches Portfolio Editorial Standard
+       ====================================================================== -->
+  <header class="cert-nav" id="certNavbar">
+    <div class="cert-nav-inner">
+      <div class="nav-left-group">
+        <a href="index.html" class="nav-back-circle" title="Back to Portfolio" aria-label="Back to Portfolio">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"></polyline>
+          </svg>
+        </a>
+        <a href="index.html" class="nav-brand">
+          <span class="brand-name">Bhanushree G<span class="brand-dot">.</span></span>
+          <span class="brand-badge">Certifications</span>
+        </a>
+      </div>
+
+      <!-- Center: Status / Instructions Indicator -->
+      <div class="cert-nav-center">
+        <div class="nav-status-pill" id="navStatusPill">
+          <span class="status-dot"></span>
+          <span id="navStatusText">Interactive 3D Deck · Click to Deal</span>
+        </div>
+      </div>
+
+      <!-- Right: Action Controls -->
+      <div class="nav-right-group">
+        <!-- Re-stack Button (Visible when grid is active) -->
+        <button class="nav-btn restack-btn" id="navRestackBtn" title="Stack cards back into deck" aria-label="Stack Deck">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="1 4 1 10 7 10"></polyline>
+            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+          </svg>
+          <span>Stack Deck</span>
+        </button>
+
+        <!-- Light / Dark Theme Switcher -->
+        <button class="nav-btn theme-btn" id="themeToggleBtn" title="Toggle Light / Dark theme" aria-label="Toggle theme">
+          <span id="themeIcon">☀️</span>
+        </button>
+
+        <!-- Back to Home -->
+        <a href="index.html" class="nav-btn cta-btn">
+          <span>Portfolio Home</span>
+          <span class="cta-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ======================================================================
+       MAIN CONTENT STAGE
+       ====================================================================== -->
+  <main class="cert-stage">
+    
+    <!-- Hero / Headline Section -->
+    <section class="cert-hero-header">
+      <div class="cert-eyebrow">
+        <span class="eyebrow-line"></span>
+        <span>VERIFIED INDUSTRY ACCREDITATIONS</span>
+        <span class="eyebrow-line"></span>
+      </div>
+      <h1 class="cert-main-title">Professional Credentials</h1>
+      <p class="cert-subtitle">
+        Explore specialized certifications spanning Cloud Infrastructure, Enterprise Java EE, Software Lifecycle Governance, and Agile DevOps methodologies.
+      </p>
+
+      <!-- Category Filter Pills (Visible when grid is active) -->
+      <div class="cert-filters-wrap" id="certFiltersWrap">
+        <div class="cert-filters-row">
+          <button class="filter-pill active" data-filter="all">All Certifications (<span id="countAll">7</span>)</button>
+          <button class="filter-pill" data-filter="sih">SIH 2026</button>
+          <button class="filter-pill" data-filter="codechef">CodeChef</button>
+          <button class="filter-pill" data-filter="cloud">Cloud (Oracle)</button>
+          <button class="filter-pill" data-filter="enterprise">Enterprise (Red Hat)</button>
+          <button class="filter-pill" data-filter="se">Software Engineering</button>
+          <button class="filter-pill" data-filter="agile">Agile &amp; DevOps</button>
+        </div>
+
+        <div class="cert-search-box">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="certSearchInput" placeholder="Filter by skill, title, or issuer..." autocomplete="off">
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         STAGE VIEW: 3D DECK (Initial State) vs RESPONSIVE GRID (Spread State)
+         ==================================================================== -->
+    <div class="cert-viewport" id="certViewport">
+      
+      <!-- 1. THE 3D STACKED DECK CONTAINER -->
+      <div class="deck-stage" id="deckStage">
+        <div class="deck-perspective-wrapper" id="deckPerspective">
+          
+          <!-- Stack Cards Shadow Underlay -->
+          <div class="deck-ambient-shadow"></div>
+
+          <!-- The Stack of Cards (Rendered by JS or statically structured) -->
+          <div class="deck-stack" id="deckStack" title="Click to deal cards into responsive grid">
+            
+            <!-- Cards rendered dynamically behind front card -->
+            <div class="stack-cards-layer" id="stackCardsLayer">
+              <!-- Dynamically populated or mirrored -->
+            </div>
+
+            <!-- THE FRONT / COVER CARD -->
+            <div class="front-card-cover" id="frontCardCover">
+              <div class="cover-card-inner">
+                
+                <!-- Top Card Meta -->
+                <div class="cover-top-meta">
+                  <span class="cover-tag">CERTIFICATE DECK</span>
+                  <span class="cover-count-badge">7 CREDENTIALS</span>
+                </div>
+
+                <!-- Main Card Title -->
+                <div class="cover-title-block">
+                  <h2 class="cover-title">My Certifications</h2>
+                  <p class="cover-sub">SIH 2026 · CodeChef · Oracle · Red Hat · Infosys</p>
+                </div>
+
+                <!-- THE BADGE CLUSTER / ROSETTE (Logos fly from here!) -->
+                <div class="badge-cluster-rosette" id="badgeClusterRosette">
+                  <div class="cluster-orbit-ring ring-outer"></div>
+                  <div class="cluster-orbit-ring ring-inner"></div>
+
+                  <!-- Logo 1: Oracle (Center Top) -->
+                  <div class="cluster-logo-badge oracle-cluster" data-cert-id="oracle-oci-foundations" title="Oracle Cloud Infrastructure">
+                    <img src="assets/certifications/logos/oracle.svg" alt="Oracle Logo" class="cluster-img" />
+                    <span class="cluster-badge-ring"></span>
+                  </div>
+
+                  <!-- Logo 2: Red Hat (Center Left) -->
+                  <div class="cluster-logo-badge redhat-cluster" data-cert-id="redhat-java-ee" title="Red Hat Java EE">
+                    <img src="assets/certifications/logos/redhat.svg" alt="Red Hat Logo" class="cluster-img" />
+                    <span class="cluster-badge-ring"></span>
+                  </div>
+
+                  <!-- Logo 3: Infosys Springboard 1 (Center Right) -->
+                  <div class="cluster-logo-badge infosys-cluster info-1" data-cert-id="infosys-se-alm" title="Infosys Springboard — ALM">
+                    <img src="assets/certifications/logos/infosys.svg" alt="Infosys Logo" class="cluster-img" />
+                    <span class="cluster-badge-ring"></span>
+                  </div>
+
+                  <!-- Logo 4: Infosys Springboard 2 (Bottom Left) -->
+                  <div class="cluster-logo-badge infosys-cluster info-2" data-cert-id="infosys-agile-devops" title="Infosys Springboard — DevOps">
+                    <img src="assets/certifications/logos/infosys.svg" alt="Infosys Logo" class="cluster-img" />
+                    <span class="cluster-badge-ring"></span>
+                  </div>
+
+                  <!-- Logo 5: Infosys Springboard 3 (Bottom Right) -->
+                  <div class="cluster-logo-badge infosys-cluster info-3" data-cert-id="infosys-software-engineering" title="Infosys Springboard — Software Engineering">
+                    <img src="assets/certifications/logos/infosys.svg" alt="Infosys Logo" class="cluster-img" />
+                    <span class="cluster-badge-ring"></span>
+                  </div>
+
+                  <!-- Center Emblem Pin -->
+                  <div class="cluster-center-seal">
+                    <span class="seal-icon">🏆</span>
+                  </div>
+                </div>
+
+                <!-- Bottom Interactive Action Hint -->
+                <div class="cover-bottom-action">
+                  <div class="tap-hint-pill">
+                    <span class="tap-hand-icon">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"></circle><polyline points="12 16 16 12 12 8"></polyline><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+                    </span>
+                    <span>Tap to explore certifications</span>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. THE RESPONSIVE CERTIFICATION GRID (Receives cards on deal) -->
+      <div class="cert-grid-stage" id="certGridStage">
+        <div class="cert-cards-grid" id="certCardsGrid">
+          <!-- Populated by JavaScript from certifications.json / certifications_data.js -->
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Floating Action Bar at Bottom of Viewport (Quick controls) -->
+    <div class="cert-floating-toolbar" id="certFloatingToolbar">
+      <button class="float-btn stack-action-btn" id="floatStackBtn" title="Stack cards back into deck">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="1 4 1 10 7 10"></polyline><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path></svg>
+        <span>Stack them back</span>
+      </button>
+
+      <span class="toolbar-divider"></span>
+
+      <button class="float-btn" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })" title="Scroll to top">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="18 15 12 9 6 15"></polyline></svg>
+        <span>Top</span>
+      </button>
+
+      <a href="index.html#certificates" class="float-btn secondary" title="Back to main portfolio">
+        <span>Portfolio ↗</span>
+      </a>
+    </div>
+
+  </main>
+
+  <!-- ======================================================================
+       LIGHTBOX ZOOM MODAL
+       ====================================================================== -->
+  <div class="cert-lightbox-overlay" id="certLightboxOverlay" aria-hidden="true" role="dialog">
+    <div class="lightbox-modal-card" id="lightboxModalCard">
+      
+      <!-- Close Button -->
+      <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close Lightbox (Esc)">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
+        </svg>
+      </button>
+
+      <div class="lightbox-modal-body" id="lightboxModalBody">
+        <!-- Dynamically injected by JavaScript -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Flying Logo Overlay Canvas (For FLIP logo flight trajectory) -->
+  <div class="logo-flight-canvas" id="logoFlightCanvas"></div>
+
+  <!-- Data Fallback and Logic Scripts -->
+  <script src="certifications_data.js"></script>
+  <script src="certifications.js"></script>
+</body>
+</html>
